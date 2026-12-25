@@ -1,0 +1,88 @@
+#page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.075), transparent 13rem),
+    radial-gradient(ellipse at 50% 110%, rgba(168, 172, 184, 0.055), transparent 42rem),
+    rgba(5, 5, 7, 0.96);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+#page-transition-overlay::before {
+  content: "";
+  position: absolute;
+  width: 132px;
+  height: 132px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top-color: rgba(255, 255, 255, 0.9);
+  border-right-color: rgba(255, 255, 255, 0.34);
+  border-radius: 50%;
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.045), inset 0 0 20px rgba(255, 255, 255, 0.025);
+  animation: page-loader-spin 1.8s cubic-bezier(0.55, 0.1, 0.35, 0.9) infinite;
+}
+
+#page-transition-overlay::after {
+  content: "";
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-bottom-color: rgba(255, 255, 255, 0.44);
+  border-left-color: rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  animation: page-loader-spin-reverse 2.8s linear infinite;
+}
+
+#page-transition-overlay .page-loader-mark {
+  width: 48px;
+  height: 48px;
+  color: #FFFFFF;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.32));
+  animation: page-loader-breathe 1.6s ease-in-out infinite alternate;
+}
+
+html.page-transition-leaving #page-transition-overlay,
+html.page-transition-entering #page-transition-overlay {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+@keyframes page-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes page-loader-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes page-loader-breathe {
+  to {
+    transform: scale(1.045);
+    opacity: 0.86;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-transition-overlay,
+  #page-transition-overlay::before,
+  #page-transition-overlay::after,
+  #page-transition-overlay .page-loader-mark {
+    transition: none;
+    animation: none;
+  }
+}

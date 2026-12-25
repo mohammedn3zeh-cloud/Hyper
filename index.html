@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سورس هايبر | HYPER SOURCE — منظومة الأنظمة البرمجية ومصانع البوتات والمكتبات</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%23050507'/%3E%3Cg fill='%23FFFFFF'%3E%3Cpath d='M26 26 L38 17 L38 56 L26 65 Z'/%3E%3Cpath d='M26 71 L38 62 L38 97 L26 106 Z'/%3E%3Cpath d='M63 26 L75 17 L75 51 L38 80 L38 66 L63 46 Z'/%3E%3Cpath d='M77 47 L106 47 L95 58 L69 58 L60 65 L99 65 L89 75 L51 75 L42 66 L64 47 Z'/%3E%3Cpath d='M99 65 L108 74 L90 96 L45 96 L57 85 L85 85 L92 75 Z'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Tajawal, IBM Plex Sans Arabic, Inter, JetBrains Mono, Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <script src="tailwind.config.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="page-transition.css" />
+  <link rel="stylesheet" href="site-intro.css" />
+  <script src="page-transition.js"></script>
+  <script src="site-intro.js"></script>
+  <script src="cursor.js"></script>
+  <script src="footer.js" defer></script>
+</head>
+
+<body class="editorial-theme bg-[#050507] text-[#FFFFFF] antialiased">
+  <div id="page-transition-overlay" aria-hidden="true">
+    <svg class="page-loader-mark" viewBox="0 0 120 120" fill="currentColor">
+      <path d="M26 26 L38 17 L38 56 L26 65 Z" />
+      <path d="M26 71 L38 62 L38 97 L26 106 Z" />
+      <path d="M63 26 L75 17 L75 51 L38 80 L38 66 L63 46 Z" />
+      <path d="M77 47 L106 47 L95 58 L69 58 L60 65 L99 65 L89 75 L51 75 L42 66 L64 47 Z" />
+      <path d="M99 65 L108 74 L90 96 L45 96 L57 85 L85 85 L92 75 Z" />
+    </svg>
+  </div>
+  <div id="site-intro" aria-hidden="true">
+    <div class="site-intro-lockup">
+      <svg class="site-intro-logo" viewBox="0 0 120 120" fill="currentColor">
+        <path d="M26 26 L38 17 L38 56 L26 65 Z" />
+        <path d="M26 71 L38 62 L38 97 L26 106 Z" />
+        <path d="M63 26 L75 17 L75 51 L38 80 L38 66 L63 46 Z" />
+        <path d="M77 47 L106 47 L95 58 L69 58 L60 65 L99 65 L89 75 L51 75 L42 66 L64 47 Z" />
+        <path d="M99 65 L108 74 L90 96 L45 96 L57 85 L85 85 L92 75 Z" />
+      </svg>
+      <span class="site-intro-wordmark">
+        <span class="site-intro-name"></span>
+        <span class="site-intro-rule" aria-hidden="true"></span>
+      </span>
+    </div>
+  </div>
+  <!-- Shared Brand SVG Template (Single Source of Truth) -->
+  <template id="hyper-brand-mark-template">
+    <svg class="w-8 h-8 text-white transition-transform duration-200 group-hover:scale-105" viewBox="0 0 120 120"
+      fill="currentColor" aria-hidden="true">
+      <path d="M26 26 L38 17 L38 56 L26 65 Z" />
+      <path d="M26 71 L38 62 L38 97 L26 106 Z" />
+      <path d="M63 26 L75 17 L75 51 L38 80 L38 66 L63 46 Z" />
+      <path d="M77 47 L106 47 L95 58 L69 58 L60 65 L99 65 L89 75 L51 75 L42 66 L64 47 Z" />
+      <path d="M99 65 L108 74 L90 96 L45 96 L57 85 L85 85 L92 75 Z" />
+    </svg>
+  </template>
+
+  <!-- Top scroll progress indicator -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+  <div id="lang-veiled-curtain" aria-hidden="true"></div>
+  <div id="lang-switch-badge" role="status" aria-live="polite">
+    <span class="live-dot-platinum" aria-hidden="true"></span>
+    <span id="lang-switch-badge-text">العربية · RTL</span>
+  </div>
+
+  <!-- Floating Scroll Pulse & Developer Spotlight Toast -->
+  <aside id="dev-scroll-banner" aria-live="polite"
+    class="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-40 rounded-2xl hover:border-white/40 px-4 py-3">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start gap-2.5 min-w-0">
+        <span class="live-dot-platinum mt-1.5" aria-hidden="true"></span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 text-[11px] font-mono text-[#E4E6EB]">
+            <span id="dev-banner-stage" class="font-bold text-white">00 / البداية</span>
+            <span class="opacity-40">·</span>
+            <span id="dev-banner-pct" class="text-[#A8ACB8]">0%</span>
+          </div>
+          <p id="dev-banner-note" class="text-xs sm:text-[13px] text-[#E4E6EB] font-medium leading-snug mt-0.5">
+            لمسة هندسية واضحة من فريق السورس: معمارية منظمة، أداء غير متزامن، وتجربة قراءة مريحة من أول ثانية.
+          </p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== 1. FLOATING GLASS NAVBAR ==================== -->
+  <header id="top" onmouseleave="scheduleNavDrawerClose()" class="sticky top-4 z-50 px-3 sm:px-6 text-white">
+    <div
+      class="max-w-[1280px] mx-auto floating-dock-shell rounded-full px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+
+      <!-- Brand Mark -->
+      <a href="#top" onmouseenter="closeNavDrawerImmediately()"
+        class="flex items-center gap-3 group shrink-0 rounded-lg">
+        <span class="brand-mark-slot inline-flex"></span>
+        <span class="flex items-baseline gap-2">
+          <span id="brand-name-text"
+            class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white">سورس هايبر</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav id="desktop-nav" aria-label="التنقل الرئيسي" data-i18n-aria-label="nav_main"
+        class="hidden lg:flex items-center text-[13px] font-medium text-[#A8ACB8]">
+        <button type="button" data-drawer-key="systems" aria-expanded="false" aria-controls="nav-hover-drawer"
+          onmouseenter="openNavDrawer('systems')" onclick="toggleNavDrawer('systems')"
+          class="nav-trigger nav-item-link inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer rounded-md px-1">
+          <span data-i18n="nav_systems">الأنظمة</span>
+          <span class="text-[10px] text-[#E4E6EB]" aria-hidden="true">▾</span>
+        </button>
+        <button type="button" data-drawer-key="libraries" aria-expanded="false" aria-controls="nav-hover-drawer"
+          onmouseenter="openNavDrawer('libraries')" onclick="toggleNavDrawer('libraries')"
+          class="nav-trigger nav-item-link inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer rounded-md px-1">
+          <span data-i18n="nav_libraries">مكتبات السورس</span>
+          <span class="text-[10px] text-[#E4E6EB]" aria-hidden="true">▾</span>
+        </button>
+        <button type="button" data-drawer-key="studio" aria-expanded="false" aria-controls="nav-hover-drawer"
+          onmouseenter="openNavDrawer('studio')" onclick="toggleNavDrawer('studio')"
+          class="nav-trigger nav-item-link inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer rounded-md px-1">
+          <span data-i18n="nav_studio">البنية التحتية للسورس</span>
+          <span class="text-[10px] text-[#E4E6EB]" aria-hidden="true">▾</span>
+        </button>
+        <a href="#section-lineup" data-nav-section="section-lineup" data-i18n="nav_lineup"
+          onmouseenter="closeNavDrawerImmediately()" class="nav-item-link hover:text-white rounded-md px-1">التشكيلة</a>
+        <a href="#section-retention-lab" data-nav-section="section-retention-lab" data-i18n="nav_lab"
+          onmouseenter="closeNavDrawerImmediately()" class="nav-item-link hover:text-white rounded-md px-1">المختبر</a>
+      </nav>
+
+      <!-- Desktop Action + Language Toggle + Mobile Menu Button -->
+      <div class="header-actions flex items-center gap-2.5 shrink-0 py-1.5">
+        <div id="lang-pill-shell" data-active-lang="ar" dir="ltr" role="group" aria-label="Language Switcher"
+          class="lang-pill-shell font-mono" data-i18n-aria-label="nav_language_switcher">
+          <span class="lang-pill-thumb" aria-hidden="true"></span>
+          <button type="button" id="lang-btn-ar" data-lang-option="ar" onclick="setLanguage('ar')"
+            class="lang-pill-btn font-bold text-[#050507]">
+            ar
+          </button>
+          <button type="button" id="lang-btn-en" data-lang-option="en" onclick="setLanguage('en')"
+            class="lang-pill-btn font-medium text-[#A8ACB8] hover:text-white">
+            EN
+          </button>
+        </div>
+
+        <button type="button" onclick="openLauncherModal('cli')"
+          class="header-cli-action btn-motion hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#12141A] border border-white/[0.14] hover:border-white/45 text-xs font-mono font-medium text-[#E4E6EB] cursor-pointer">
+          <span dir="ltr">$ hyper-cli</span>
+        </button>
+        <a href="#section-lineup" data-i18n="nav_browse"
+          class="header-cta btn-motion btn-luxury-primary hidden md:inline-flex items-center justify-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+          تصفح الأنظمة
+        </a>
+        <button id="mobile-menu-toggle" type="button" aria-label="فتح القائمة" data-i18n-aria-label="nav_mobile_menu_open"
+          aria-expanded="false" aria-controls="mobile-drawer"
+          onclick="toggleMobileDrawer()"
+          class="btn-motion lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/[0.14] text-white hover:bg-[#15171D] cursor-pointer">
+          <svg id="menu-icon-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Animated Hover Sections Mega-Drawer (Desktop) -->
+    <div id="nav-hover-drawer" onmouseenter="cancelNavDrawerClose()" onmouseleave="scheduleNavDrawerClose()"
+      class="nav-hover-panel hidden lg:block">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-6">
+        <div id="nav-drawer-body" class="grid grid-cols-12 gap-6 items-start"></div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer hidden lg:hidden" aria-hidden="true" inert>
+      <div class="mobile-drawer-inner">
+        <div class="mobile-drawer-language">
+          <span data-i18n="nav_language">اللغة</span>
+          <div id="mobile-lang-pill-shell" data-active-lang="ar" dir="ltr" role="group"
+            aria-label="تبديل اللغة" data-i18n-aria-label="nav_language_switcher"
+            class="lang-pill-shell font-mono">
+            <span class="lang-pill-thumb" aria-hidden="true"></span>
+            <button type="button" id="mobile-lang-btn-ar" data-lang-option="ar" onclick="setLanguage('ar')"
+              class="lang-pill-btn font-bold text-[#050507]">ar</button>
+            <button type="button" id="mobile-lang-btn-en" data-lang-option="en" onclick="setLanguage('en')"
+              class="lang-pill-btn font-medium text-[#A8ACB8] hover:text-white">EN</button>
+          </div>
+        </div>
+        <nav class="mobile-drawer-links" aria-label="قائمة الهاتف" data-i18n-aria-label="nav_mobile_drawer">
+          <a href="#top" data-i18n="mob_home" onclick="closeMobileDrawer()">الرئيسية</a>
+          <a href="#section-overview" data-i18n="mob_overview" onclick="closeMobileDrawer()">01/ الأنظمة والمنظومة</a>
+          <a href="#section-lineup" data-i18n="mob_lineup" onclick="closeMobileDrawer()">02/ التشكيلة الكاملة</a>
+          <a href="#section-principles" data-i18n="mob_principles" onclick="closeMobileDrawer()">03/ المبادئ الهندسية</a>
+          <a href="#section-studio" data-i18n="mob_studio" onclick="closeMobileDrawer()">04/ سورس هايبر</a>
+          <a href="#footer" data-i18n="mob_support" onclick="closeMobileDrawer()">الدعم والتواصل</a>
+        </nav>
+        <div class="mobile-drawer-actions">
+          <a href="#section-lineup" data-i18n="nav_browse" onclick="closeMobileDrawer()"
+            class="mobile-drawer-primary">تصفح الأنظمة</a>
+          <div class="mobile-drawer-secondary-actions">
+            <button type="button" data-i18n="hero_cta_primary"
+              onclick="closeMobileDrawer(); openLauncherModal('launcher')">تحميل المشغّل</button>
+            <button type="button" onclick="closeMobileDrawer(); openLauncherModal('cli')"><span
+                dir="ltr">hyper-cli</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       HALF I: OBSIDIAN NOIR (PURE BLACK HALF — HERO + OVERVIEW)
+       ========================================================================= -->
+
+  <!-- ==================== 2. OBSIDIAN ARCHITECTURAL HERO ==================== -->
+  <section id="section-hero" data-scroll-stage="hero"
+    class="relative overflow-hidden bg-gradient-to-b from-[#050507] via-[#090A0E] to-[#050507] text-white">
+    <div class="hero-architectural-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="hero-aura-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+    <div class="relative max-w-[1280px] mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7">
+          <div
+            class="hero-stagger hero-stagger-1 monochrome-badge inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-[11px] font-mono mb-6">
+            <span class="live-dot-platinum" aria-hidden="true"></span>
+            <span dir="ltr" class="tracking-widest">𓏺 HYPER SOURCE ECOSYSTEM · EDITION 2026</span>
+          </div>
+
+          <h1 data-i18n="hero_title"
+            class="hero-stagger hero-stagger-2 platinum-text-gradient font-display font-black text-4xl sm:text-5xl xl:text-[4.1rem] leading-[1.15]">
+            أدوات برمجية متكاملة. مبنية بإتقان.
+          </h1>
+
+          <p data-i18n="hero_desc"
+            class="hero-stagger hero-stagger-3 mt-5 text-base sm:text-lg leading-relaxed text-[#A8ACB8] max-w-2xl font-normal">
+            منظومة متكاملة من الأنظمة البرمجية، ومصانع البوتات المؤتمتة، ومكتبات بايثون غير المتزامنة، وقواعد بيانات
+            التخزين العميق، التخزين السريع ولوحات التحكم السحابية التي صممها فريق السورس للمطورين والفرق التقنية.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="hero-stagger hero-stagger-4 mt-8 flex flex-wrap items-center gap-3.5">
+            <button type="button" data-i18n="hero_cta_primary" onclick="openLauncherModal('launcher')"
+              class="btn-motion btn-luxury-primary inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-bold cursor-pointer">
+              تحميل المشغّل
+            </button>
+            <a href="#section-lineup" data-i18n="hero_cta_secondary"
+              class="btn-motion inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#111318]/90 hover:bg-[#181B22] text-white border border-white/[0.16] hover:border-white/45 text-sm font-semibold shadow-lg">
+              استكشاف الأنظمة
+            </a>
+          </div>
+
+          <!-- Secondary Inline Links -->
+          <div
+            class="hero-stagger hero-stagger-5 mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#6E7280]">
+            <button type="button" data-i18n="hero_releases_link" onclick="openLauncherModal('releases')"
+              class="underline underline-offset-4 decoration-white/35 hover:decoration-white hover:text-white transition-colors cursor-pointer rounded">
+              جميع إصدارات المشغّل
+            </button>
+            <span class="text-white/20" aria-hidden="true">·</span>
+            <a href="#section-studio" class="hover:text-white transition-colors rounded">
+              <span data-i18n="hero_studio_prompt">هل تبحث عن أدوات الأتمتة والمحاكاة؟</span>
+            </a>
+          </div>
+
+          <!-- Clean Metadata Line -->
+          <div
+            class="hero-stagger hero-stagger-6 mt-7 pt-5 border-t border-white/[0.09] flex flex-wrap items-center gap-x-3.5 gap-y-2 text-xs font-mono text-[#6E7280]">
+            <span data-i18n="hero_meta_1" class="text-[#E4E6EB]">معمارية معيارية وقابلة للتخصيص</span>
+            <span aria-hidden="true">·</span>
+            <span dir="ltr">Linux VPS</span>
+            <span aria-hidden="true">·</span>
+            <span dir="ltr">Asyncio Core</span>
+            <span aria-hidden="true">·</span>
+            <span dir="ltr">Telegram Bots</span>
+            <span aria-hidden="true">·</span>
+            <span data-i18n="hero_meta_2">بدون اشتراكات معقدة</span>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Architecture Matrix Card -->
+        <div class="lg:col-span-5 hero-stagger hero-stagger-4">
+          <div class="hero-spec-panel spotlight-card rounded-3xl p-6 sm:p-7 space-y-5">
+            <svg class="hero-panel-mark" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+              <path d="M26 26 L38 17 L38 56 L26 65 Z" />
+              <path d="M26 71 L38 62 L38 97 L26 106 Z" />
+              <path d="M63 26 L75 17 L75 51 L38 80 L38 66 L63 46 Z" />
+              <path d="M77 47 L106 47 L95 58 L69 58 L60 65 L99 65 L89 75 L51 75 L42 66 L64 47 Z" />
+              <path d="M99 65 L108 74 L90 96 L45 96 L57 85 L85 85 L92 75 Z" />
+            </svg>
+            <div class="flex items-center justify-between pb-4 border-b border-white/[0.10]">
+              <div>
+                <div dir="ltr" class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A8ACB8]">SYSTEM
+                  ARCHITECTURE</div>
+                <div data-i18n="spec_title" class="font-display font-bold text-lg text-white mt-0.5">ملخص البنية
+                  والتشغيل</div>
+              </div>
+              <span dir="ltr"
+                class="font-mono text-xs px-3 py-1 rounded-lg bg-white text-[#050507] font-bold shadow">v2026.4</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="hero-spec-stat p-3.5 rounded-2xl bg-[#07080B]/95 border border-white/[0.09] shadow-inner">
+                <div class="font-mono text-xl font-bold text-white">11</div>
+                <div data-i18n="spec_stat_1" class="text-[11px] text-[#6E7280] mt-0.5">وحدة أساسية</div>
+              </div>
+              <div class="hero-spec-stat p-3.5 rounded-2xl bg-[#07080B]/95 border border-white/[0.09] shadow-inner">
+                <div class="font-mono text-xl font-bold text-white">06</div>
+                <div data-i18n="spec_stat_2" class="text-[11px] text-[#6E7280] mt-0.5">مبادئ هندسية</div>
+              </div>
+              <div class="hero-spec-stat p-3.5 rounded-2xl bg-[#07080B]/95 border border-white/[0.09] shadow-inner">
+                <div dir="ltr" class="font-mono text-xl font-bold text-[#E4E6EB]">24/7</div>
+                <div data-i18n="spec_stat_3" class="text-[11px] text-[#6E7280] mt-0.5">استقرار عالٍ</div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div
+                class="flex items-center justify-between p-3.5 rounded-xl bg-[#07080B]/90 border border-white/[0.09]">
+                <span data-i18n="spec_row_1" class="text-[#A8ACB8]">طبقة التنفيذ الأساسية</span>
+                <span dir="ltr" class="font-mono text-white font-semibold">Python Asyncio + Hypergram</span>
+              </div>
+              <div
+                class="flex items-center justify-between p-3.5 rounded-xl bg-[#07080B]/90 border border-white/[0.09]">
+                <span data-i18n="spec_row_2" class="text-[#A8ACB8]">البيانات والذاكرة المؤقتة</span>
+                <span dir="ltr" class="font-mono text-white font-semibold">PostgreSQL + Redis</span>
+              </div>
+              <div
+                class="flex items-center justify-between p-3.5 rounded-xl bg-[#07080B]/90 border border-white/[0.09]">
+                <span data-i18n="spec_row_3" class="text-[#A8ACB8]">بيئات النشر المدعومة</span>
+                <span dir="ltr" class="font-mono text-white font-semibold">VPS · Docker · Website</span>
+              </div>
+            </div>
+
+            <div class="pt-1 flex items-center justify-between text-xs font-mono text-[#6E7280]">
+              <span data-i18n="spec_footer_by" class="text-[#A8ACB8]">CRAFTED BY HYPERION TEAM</span>
+              <a href="#section-retention-lab" id="spec-lab-link" data-i18n="spec_footer_cta"
+                class="text-white hover:text-[#A8ACB8] transition-colors rounded">جرّب المختبر ←</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="luxury-divider-dark"></div>
+  </section>
+
+  <!-- ==================== 3. SECTION 01/ OVERVIEW & QUICK JUMP (DARK) ==================== -->
+  <section id="section-overview" data-scroll-stage="overview" class="site-section-blur bg-[#08090D] text-white">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <div data-i18n="sec01_kicker" class="font-mono text-xs font-semibold tracking-wider text-[#A8ACB8] mb-2">01/
+            الأنظمة والمنظومة</div>
+          <h2 data-i18n="sec01_title" class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+            تشكيلة متكاملة من الوحدات والخدمات البرمجية
+          </h2>
+          <p data-i18n="sec01_desc" class="mt-2.5 text-sm sm:text-base text-[#A8ACB8] leading-relaxed">
+            كل وحدة في سورس هايبر مصممة لتعمل باستقلالية أو ضمن منظومة واحدة مدعومة بقواعد بيانات خارجية، ومراقبة فورية،
+            وواجهات تشغيل واضحة. اختر أي نظام للانتقال المباشر إلى معاينته الحية.
+          </p>
+        </div>
+
+        <!-- Status Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Systems">
+          <button type="button" data-filter="all" data-i18n="filter_all" onclick="setStatusFilter('all')"
+            class="btn-motion filter-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white text-[#050507] shadow cursor-pointer">
+            الكل (11)
+          </button>
+          <button type="button" data-filter="ready" data-i18n="filter_ready" onclick="setStatusFilter('ready')"
+            class="btn-motion filter-pill px-4 py-1.5 rounded-full text-xs font-medium bg-[#12141A] text-[#A8ACB8] border border-white/[0.12] hover:border-white/45 hover:text-white cursor-pointer">
+            جاهز للنشر
+          </button>
+          <button type="button" data-filter="advanced" data-i18n="filter_advanced" onclick="setStatusFilter('advanced')"
+            class="btn-motion filter-pill px-4 py-1.5 rounded-full text-xs font-medium bg-[#12141A] text-[#A8ACB8] border border-white/[0.12] hover:border-white/45 hover:text-white cursor-pointer">
+            إصدار متقدم
+          </button>
+          <button type="button" data-filter="dev" data-i18n="filter_dev" onclick="setStatusFilter('dev')"
+            class="btn-motion filter-pill px-4 py-1.5 rounded-full text-xs font-medium bg-[#12141A] text-[#A8ACB8] border border-white/[0.12] hover:border-white/45 hover:text-white cursor-pointer">
+            قيد التطوير
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Jump Index Bar -->
+      <div id="quick-jump-bar" class="mt-8 pt-6 border-t border-white/[0.09] flex flex-wrap gap-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ARCHITECTURAL SEAM: OBSIDIAN TO PURE ALABASTER ==================== -->
+  <div class="polarity-seam-dark-to-light py-6 px-5 sm:px-8" aria-hidden="true">
+    <div class="relative z-10 max-w-[1280px] mx-auto flex items-center justify-center">
+      <div
+        class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#050507] border border-white/25 text-white shadow-[0_12px_30px_rgba(5,5,7,0.28)] font-mono text-[10px] tracking-[0.22em]">
+        <span>OBSIDIAN</span>
+        <span class="text-[#A8ACB8]">◆</span>
+        <span>ALABASTER</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       HALF II: PURE ALABASTER (WHITE HALF — LINEUP + PRINCIPLES + LAB)
+       ========================================================================= -->
+
+  <!-- ==================== 4. SECTION 02/ NUMBERED LINEUP (01 - 11) — WHITE HALF ==================== -->
+  <section id="section-lineup" data-scroll-stage="lineup"
+    class="site-section-blur site-section-blur-light alabaster-architectural-grid text-[#050507]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#050507]/10">
+        <div>
+          <div data-i18n="sec02_kicker" class="font-mono text-xs font-bold tracking-wider text-[#4B4E58] mb-2">02/
+            التشكيلة الكاملة</div>
+          <h2 data-i18n="sec02_title" class="obsidian-text-gradient font-display font-black text-2xl sm:text-4xl">
+            الأنظمة والمكتبات والبنية السحابية
+          </h2>
+        </div>
+        <div id="lineup-count-label" class="text-xs font-mono font-semibold text-[#4B4E58]">
+          عرض 11 من 11 نظاماً
+        </div>
+      </div>
+
+      <!-- Sequential Lineup Container -->
+      <div id="lineup-container" class="mt-8 space-y-6"></div>
+
+      <!-- Next Up Row (Pure White & Obsidian Contrast) -->
+      <div
+        class="mt-12 rounded-3xl border border-dashed border-[#050507]/25 bg-gradient-to-br from-[#FFFFFF] to-[#F4F5F8] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm reveal-item">
+        <div>
+          <div data-i18n="nextup_kicker" class="font-mono text-xs font-bold text-[#4B4E58]">NEXT UP · خارطة التطوير
+          </div>
+          <h3 data-i18n="nextup_title" class="mt-1 font-display font-extrabold text-xl text-[#050507]">
+            وحدات قادمة ضمن خارطة طريق سورس هايبر
+          </h3>
+          <p data-i18n="nextup_desc" class="mt-1.5 text-sm text-[#4B4E58] max-w-2xl">
+            نعمل على تطوير موصلات ربط مباشرة لـ Docker Compose، ومراقبة السجلات الموزعة، وقوالب نشر جاهزة للفرق
+            الهندسية. هل لديك اقتراح لوحدة جديدة؟
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button type="button" data-i18n="nextup_cli_btn" onclick="openLauncherModal('cli')"
+            class="btn-motion btn-luxury-obsidian px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+            فتح مشغّل الأوامر CLI
+          </button>
+          <a href="#footer" data-i18n="nextup_suggest_btn"
+            class="btn-motion px-4 py-2.5 rounded-xl bg-white hover:bg-[#F4F5F8] text-[#050507] border border-[#050507]/15 hover:border-[#050507]/45 text-xs sm:text-sm font-bold shadow-xs">
+            إرسال اقتراح وحدة
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="luxury-divider-light"></div>
+  </section>
+
+  <!-- ==================== 5. SECTION 03/ ARCHITECTURAL PRINCIPLES (01 - 06) — WHITE HALF ==================== -->
+  <section id="section-principles" data-scroll-stage="principles"
+    class="site-section-blur site-section-blur-light bg-[#F6F7F9] text-[#050507]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
+      <div class="max-w-2xl mb-12">
+        <div data-i18n="sec03_kicker" class="font-mono text-xs font-bold tracking-wider text-[#4B4E58] mb-2">03/
+          المبادئ الهندسية</div>
+        <h2 data-i18n="sec03_title" class="obsidian-text-gradient font-display font-black text-2xl sm:text-4xl">
+          كيف نبني أنظمة سورس هايبر
+        </h2>
+        <p data-i18n="sec03_desc" class="mt-2.5 text-sm sm:text-base text-[#4B4E58]">
+          ستة مبادئ هندسية ثابتة تعكس أسلوب فريق السورس في بناء كل مكتبة، مصنع، وخدمة سحابية داخل المنظومة.
+        </p>
+      </div>
+
+      <div id="principles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+    <div class="luxury-divider-light"></div>
+  </section>
+
+  <section id="section-journey" data-scroll-stage="journey" class="site-section-blur bg-[#050507] text-white">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
+      <div class="mb-12 sm:mb-16">
+        <div class="flex items-center gap-4 font-mono text-[10px] sm:text-xs tracking-[0.24em] text-[#8D92A0]">
+          <span class="journey-kicker-mark" aria-hidden="true"></span>
+          <span data-i18n="journey_kicker">OUR JOURNEY</span>
+        </div>
+        <h2 id="journey-title" data-i18n="journey_title"
+          class="mt-7 max-w-5xl font-display font-black text-4xl sm:text-6xl lg:text-7xl leading-[1.08] text-white">
+          من رؤية واضحة إلى منظومة مترابطة.
+        </h2>
+      </div>
+
+      <div class="journey-track-window" role="region" aria-labelledby="journey-title" tabindex="0">
+        <ol class="journey-track">
+          <li class="journey-milestone is-featured">
+            <span class="journey-phase" data-i18n="journey_phase_1">PHASE 01 / FOUNDATION</span>
+            <span class="journey-node" aria-hidden="true"></span>
+            <h3 data-i18n="journey_title_1">رؤية هندسية واضحة</h3>
+            <p data-i18n="journey_desc_1">نبدأ بتحديد أساس متين: أنظمة معيارية، أداء غير متزامن، وتجربة عملية للمطور.
+            </p>
+          </li>
+          <li class="journey-milestone">
+            <span class="journey-phase" data-i18n="journey_phase_2">PHASE 02 / CORE SYSTEMS</span>
+            <span class="journey-node" aria-hidden="true"></span>
+            <h3 data-i18n="journey_title_2">بناء الأنظمة الأساسية</h3>
+            <p data-i18n="journey_desc_2">تتكون المنظومة من أدوات الحماية، مصانع البوتات، المكتبات، وواجهات التشغيل.</p>
+          </li>
+          <li class="journey-milestone">
+            <span class="journey-phase" data-i18n="journey_phase_3">PHASE 03 / INTEGRATION</span>
+            <span class="journey-node" aria-hidden="true"></span>
+            <h3 data-i18n="journey_title_3">ربط الطبقات واختبارها</h3>
+            <p data-i18n="journey_desc_3">تتكامل الخدمات مع قواعد البيانات والتخزين المؤقت ضمن تدفقات قابلة للفحص.</p>
+          </li>
+          <li class="journey-milestone">
+            <span class="journey-phase" data-i18n="journey_phase_4">PHASE 04 / READY TO GROW</span>
+            <span class="journey-node" aria-hidden="true"></span>
+            <h3 data-i18n="journey_title_4">منظومة قابلة للتوسع</h3>
+            <p data-i18n="journey_desc_4">اختر الوحدات المناسبة وابدأ من مساحة واحدة للتجربة والتخصيص.</p>
+          </li>
+        </ol>
+      </div>
+      <p class="journey-scroll-hint mt-6 text-[10px] font-mono tracking-wider text-[#6E7280]" data-i18n="journey_hint">
+        SCROLL TO EXPLORE
+      </p>
+    </div>
+    <div class="luxury-divider-dark"></div>
+  </section>
+
+  <!-- ==================== 6B. INTERACTIVE ARCHITECTURE LAB — WHITE HALF ==================== -->
+  <section id="section-retention-lab" data-scroll-stage="retention"
+    class="site-section-blur site-section-blur-light bg-[#FFFFFF] text-[#050507]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 sm:py-22">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-[#050507]/10">
+        <div>
+          <div data-i18n="sec05_kicker" class="font-mono text-xs font-bold tracking-wider text-[#4B4E58] mb-2">05/
+            مختبر التخصيص والتجربة</div>
+          <h2 data-i18n="sec05_title" class="obsidian-text-gradient font-display font-black text-2xl sm:text-4xl">
+            صمّم سيناريو التشغيل وجرّب الأوامر مباشرة
+          </h2>
+          <p data-i18n="sec05_desc" class="mt-2 text-sm sm:text-base text-[#4B4E58] max-w-2xl">
+            بدّل بين سيناريوهات الإنتاج، اختر الوحدات المطلوبة في منظومتك، وشغّل أوامر hyper-cli التفاعلية لترى كيف
+            تتكامل الطبقات قبل التنفيذ الفعلي.
+          </p>
+        </div>
+
+        <!-- Scenario Preset Switcher -->
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Scenario Presets">
+          <button type="button" data-preset="shield" data-i18n="preset_shield" onclick="applyRetentionPreset('shield')"
+            class="preset-chip is-selected px-3.5 py-2 rounded-xl text-xs border border-[#050507] cursor-pointer">
+            حماية مجموعات عالية الكثافة
+          </button>
+          <button type="button" data-preset="factory" data-i18n="preset_factory"
+            onclick="applyRetentionPreset('factory')"
+            class="preset-chip px-3.5 py-2 rounded-xl text-xs bg-white text-[#4B4E58] border border-[#050507]/15 hover:border-[#050507]/45 cursor-pointer">
+            مصنع بوتات متعدد النسخ
+          </button>
+          <button type="button" data-preset="cloud" data-i18n="preset_cloud" onclick="applyRetentionPreset('cloud')"
+            class="preset-chip px-3.5 py-2 rounded-xl text-xs bg-white text-[#4B4E58] border border-[#050507]/15 hover:border-[#050507]/45 cursor-pointer">
+            بنية بيانات ومراقبة سحابية
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Stack Builder (Crisp White Architectural Card) -->
+        <div
+          class="lg:col-span-7 rounded-3xl border border-[#050507]/12 bg-white p-5 sm:p-7 space-y-5 shadow-md reveal-item">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#050507]/10">
+            <div>
+              <span dir="ltr" class="font-mono text-xs font-bold text-[#4B4E58]">STACK BUILDER</span>
+              <h3 id="lab-preset-title" class="font-display font-extrabold text-lg text-[#050507] mt-0.5">
+                منظومة الحماية الفورية وحفظ الحالة
+              </h3>
+            </div>
+            <span id="lab-selected-count"
+              class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-[#050507] text-white">
+              3 وحدات مختارة
+            </span>
+          </div>
+
+          <p id="lab-preset-desc" class="text-xs sm:text-sm text-[#4B4E58] leading-relaxed">
+            تجمع بين فلترة الأحداث اللحظية، التخزين السريع في Redis، والسجل الدائم في PostgreSQL لضمان عدم ضياع أي قرار
+            إداري.
+          </p>
+
+          <div id="lab-modules-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <div class="p-4 rounded-2xl bg-[#F6F7F9] border border-[#050507]/10 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span id="lab-pipeline-label" class="text-[#4B4E58] font-semibold">PIPELINE READINESS</span>
+              <span id="lab-readiness-label" class="text-[#050507] font-bold">OPTIMAL · ASYNC + DB</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-[#050507]/10 overflow-hidden">
+              <div id="lab-readiness-bar"
+                class="h-full bg-gradient-to-r from-[#050507] to-[#4B4E58] rounded-full transition-all duration-300"
+                style="width: 85%;"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span id="lab-estimated-latency" dir="ltr" class="font-mono text-[11px] text-[#4B4E58]">est. loop
+                overhead: ~11ms · workers: 4</span>
+              <button type="button" onclick="copyGeneratedStackCommand()" id="lab-copy-stack-btn"
+                class="btn-motion btn-luxury-obsidian text-xs font-mono font-bold px-3.5 py-1.5 rounded-lg cursor-pointer">
+                نسخ أمر التوليد
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive CLI Command Runner (Balanced Obsidian Terminal Frame) -->
+        <div
+          class="lg:col-span-5 spotlight-card rounded-3xl border border-[#050507]/20 dark-grid-stage p-5 sm:p-7 space-y-4 text-white reveal-item">
+          <div class="flex items-center justify-between pb-3 border-b border-white/[0.10]">
+            <div class="flex items-center gap-2">
+              <span class="live-dot-platinum" aria-hidden="true"></span>
+              <span id="lab-runner-title" class="font-mono text-xs font-bold text-white">INTERACTIVE CLI RUNNER</span>
+            </div>
+            <span dir="ltr" class="font-mono text-[11px] text-[#A8ACB8]">SANDBOX v2026.4</span>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="runCliCommand('status')"
+              class="btn-motion px-2.5 py-1 rounded-lg bg-[#14161D] hover:bg-[#1C1F29] border border-white/[0.14] text-[11px] font-mono text-white cursor-pointer">
+              <span dir="ltr">hyper-cli status</span>
+            </button>
+            <button type="button" onclick="runCliCommand('doctor')"
+              class="btn-motion px-2.5 py-1 rounded-lg bg-[#14161D] hover:bg-[#1C1F29] border border-white/[0.14] text-[11px] font-mono text-white cursor-pointer">
+              <span dir="ltr">hyper-cli doctor</span>
+            </button>
+            <button type="button" onclick="runCliCommand('build')"
+              class="btn-motion btn-luxury-primary px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold cursor-pointer">
+              <span dir="ltr">hyper-cli stack --apply</span>
+            </button>
+          </div>
+
+          <div id="lab-terminal-output" dir="ltr"
+            class="p-4 rounded-2xl bg-[#050507]/95 border border-white/[0.12] font-mono text-xs text-left text-white min-h-[210px] leading-relaxed overflow-x-auto space-y-1.5 shadow-inner">
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] font-mono text-[#6E7280]">
+            <span data-i18n="lab_tip">جرّب تبديل الوحدات أو تشغيل أمر</span>
+            <button type="button" data-i18n="lab_details" onclick="openSystemModal('hyper-cli-deployer')"
+              class="text-white hover:underline cursor-pointer rounded px-1">
+              تفاصيل الأداة ←
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ARCHITECTURAL SEAM: PURE ALABASTER TO OBSIDIAN ==================== -->
+  <div class="polarity-seam-light-to-dark py-6 px-5 sm:px-8" aria-hidden="true">
+    <div class="relative z-10 max-w-[1280px] mx-auto flex items-center justify-center">
+      <div
+        class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white border border-[#050507]/20 text-[#050507] shadow-[0_12px_30px_rgba(0,0,0,0.45)] font-mono text-[10px] font-bold tracking-[0.22em]">
+        <span>ALABASTER</span>
+        <span class="text-[#4B4E58]">◆</span>
+        <span>OBSIDIAN</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       RETURN TO OBSIDIAN NOIR — STUDIO & FOOTER
+       ========================================================================= -->
+
+  <!-- ==================== 6. SECTION 04/ HYPER SOURCE (DARK) ==================== -->
+  <section id="section-studio" data-scroll-stage="studio" class="site-section-blur bg-[#050507] text-white">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
+      <div class="luxury-surface spotlight-card rounded-3xl border border-white/15 p-6 sm:p-10 lg:p-12 reveal-item">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6">
+            <div data-i18n="sec04_kicker" class="font-mono text-xs font-semibold tracking-wider text-[#A8ACB8] mb-2">04/
+              سورس هايبر</div>
+            <h2 data-i18n="sec04_title" class="platinum-text-gradient font-display font-black text-3xl sm:text-4xl">
+              سورس هايبر · Hyper Source
+            </h2>
+            <p data-i18n="sec04_desc" class="mt-4 text-sm sm:text-base text-[#A8ACB8] leading-relaxed">
+              مساحة عمل تفاعلية لأدوات الأتمتة، وتوليد القوالب البرمجية، واختبار تدفقات البوتات والبيانات قبل نشرها على
+              خوادم الإنتاج.
+            </p>
+
+            <!-- Interactive Studio Mode Switcher -->
+            <div class="mt-6 flex flex-wrap gap-2">
+              <button type="button" data-i18n="studio_tab_workflow" onclick="switchStudioMode('workflow')"
+                id="studio-tab-workflow"
+                class="btn-motion studio-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-[#050507] cursor-pointer">
+                مخطط سير العمل
+              </button>
+              <button type="button" data-i18n="studio_tab_schema" onclick="switchStudioMode('schema')"
+                id="studio-tab-schema"
+                class="btn-motion studio-tab px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#12141A] text-[#A8ACB8] border border-white/[0.12] hover:border-white/40 hover:text-white cursor-pointer">
+                مخطط قاعدة البيانات
+              </button>
+              <button type="button" data-i18n="studio_tab_events" onclick="switchStudioMode('events')"
+                id="studio-tab-events"
+                class="btn-motion studio-tab px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#12141A] text-[#A8ACB8] border border-white/[0.12] hover:border-white/40 hover:text-white cursor-pointer">
+                اختبار الأحداث
+              </button>
+            </div>
+
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <button type="button" data-i18n="studio_btn_explore" onclick="openSystemModal('hyper-admin-panel')"
+                class="btn-motion btn-luxury-primary px-5 py-3 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                استكشاف الاستوديو
+              </button>
+              <button type="button" data-i18n="studio_btn_web" onclick="openLauncherModal('cli')"
+                class="btn-motion px-5 py-3 rounded-xl bg-[#12141A] hover:bg-[#1A1D26] text-white border border-white/[0.14] hover:border-white/40 text-xs sm:text-sm font-semibold cursor-pointer">
+                تشغيل على الويب
+              </button>
+            </div>
+          </div>
+
+          <!-- Studio Live Preview Frame -->
+          <div class="lg:col-span-6">
+            <div class="studio-float-frame rounded-2xl border border-white/[0.14] dark-grid-stage p-5 sm:p-6">
+              <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/[0.10]">
+                <div class="flex items-center gap-2">
+                  <span class="live-dot-platinum" aria-hidden="true"></span>
+                  <span dir="ltr" class="font-mono text-xs font-semibold text-white">Hyper Source · SANDBOX</span>
+                </div>
+                <span dir="ltr"
+                  class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#14161D] border border-white/20 text-[#E4E6EB]">LIVE
+                  PREVIEW</span>
+              </div>
+
+              <div id="studio-preview-content" class="space-y-3 text-xs font-mono transition-opacity duration-200">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="luxury-divider-dark"></div>
+  </section>
+
+  <!-- ==================== 7. HYPER SOURCE FOOTER ==================== -->
+  <footer id="footer" data-scroll-stage="footer" class="footer-section">
+    <div class="footer-shell">
+      <section class="footer-cta" aria-labelledby="footer-cta-title">
+        <div class="footer-cta-copy">
+          <p class="footer-eyebrow" data-i18n="footer_cta_kicker">هندسة دقيقة. أنظمة تعمل معًا.</p>
+          <h2 id="footer-cta-title" data-i18n="footer_cta_title">ابنِ أنظمتك القادمة على أساس أقوى.</h2>
+          <p class="footer-cta-description" data-i18n="footer_cta_desc">
+            استكشف منظومة سورس هايبر، وابدأ بالوحدات التي تناسب مشروعك.
+          </p>
+        </div>
+        <div class="footer-cta-actions">
+          <a href="#section-lineup" class="footer-action footer-action-primary">
+            <span data-i18n="footer_cta_primary">استكشف الأنظمة</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="#section-retention-lab" class="footer-action footer-action-secondary"
+            data-i18n="footer_cta_secondary">جرّب المختبر</a>
+        </div>
+      </section>
+
+      <div class="footer-divider" aria-hidden="true"></div>
+
+      <div class="footer-main-grid">
+        <div class="footer-brand-column">
+          <a href="#top" class="footer-brand-lockup" data-i18n-aria-label="footer_brand_home"
+            aria-label="Hyper Source — back to top">
+            <span class="brand-mark-slot inline-flex" aria-hidden="true"></span>
+            <span class="footer-brand-name">
+              <span data-i18n="footer_brand">سورس هايبر</span>
+              <span dir="ltr">HYPER SOURCE</span>
+            </span>
+          </a>
+          <p class="footer-brand-description" data-i18n="footer_desc">
+            أنظمة برمجية ومكتبات وبنية سحابية، صُمّمت لتعمل معًا بإتقان.
+          </p>
+
+          <form id="footer-newsletter-form" class="footer-newsletter-form" novalidate>
+            <label for="footer-newsletter-email" data-i18n="footer_newsletter_label">
+              تابع أخبار سورس هايبر
+            </label>
+            <div class="footer-newsletter-field" dir="ltr">
+              <input id="footer-newsletter-email" name="email" type="email" autocomplete="email" required
+                placeholder="name@example.com" aria-describedby="footer-newsletter-status" />
+              <button type="submit" class="footer-newsletter-submit">
+                <span data-i18n="footer_newsletter_submit">انضم للقائمة</span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+            <p id="footer-newsletter-status" class="footer-newsletter-status" data-state="idle" role="status"
+              aria-live="polite" data-i18n="footer_newsletter_status_idle">
+              الاشتراك البريدي غير مفعّل بعد؛ لن يتم إرسال بريدك حاليًا.
+            </p>
+          </form>
+        </div>
+
+        <nav class="footer-link-column" aria-label="المنتجات" data-i18n-aria-label="footer_products_title">
+          <h3 id="footer-products-title" data-i18n="footer_products_title">المنتجات</h3>
+          <ul>
+            <li><a href="#section-lineup" class="footer-link" data-i18n="footer_browse_all">كل الأنظمة</a></li>
+            <li><a href="#item-01" class="footer-link" dir="ltr">Hyper System &amp; Protection</a></li>
+            <li><a href="#item-02" class="footer-link" dir="ltr">Hyper Bot Factory</a></li>
+            <li><a href="#item-03" class="footer-link" dir="ltr">Hypergram Engine</a></li>
+            <li><a href="#item-04" class="footer-link" dir="ltr">HyperLog Telemetry</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-link-column" aria-label="اكتشف سورس هايبر"
+          data-i18n-aria-label="footer_company_title">
+          <h3 id="footer-company-title" data-i18n="footer_company_title">اكتشف سورس هايبر</h3>
+          <ul>
+            <li><a href="#section-overview" class="footer-link" data-i18n="footer_overview">نظرة عامة</a></li>
+            <li><a href="#section-studio" class="footer-link" data-i18n="footer_studio">الاستوديو</a></li>
+            <li><a href="#section-journey" class="footer-link" data-i18n="footer_journey">رحلة البناء</a></li>
+            <li><a href="#section-principles" class="footer-link" data-i18n="footer_principles">المبادئ الهندسية</a>
+            </li>
+            <li><a href="#item-05" class="footer-link" data-i18n="footer_support">الدعم والتذاكر</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-link-column" aria-label="الموارد" data-i18n-aria-label="footer_resources_title">
+          <h3 id="footer-resources-title" data-i18n="footer_resources_title">الموارد</h3>
+          <ul>
+            <li><a href="#section-retention-lab" class="footer-link" data-i18n="footer_lab">مختبر التخصيص</a></li>
+            <li><button type="button" class="footer-link" onclick="openLauncherModal('releases')"
+                data-i18n="footer_releases">سجل الإصدارات</button></li>
+            <li><a href="#item-10" class="footer-link" dir="ltr">PostgreSQL &amp; Redis</a></li>
+            <li><a href="#item-11" class="footer-link" dir="ltr">Hyper CLI &amp; Deployer</a></li>
+            <li><button type="button" class="footer-link" onclick="openLauncherModal('cli')"
+                data-i18n="footer_cli_runner">مشغّل الأوامر CLI</button></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-wordmark-wrap" dir="ltr" aria-hidden="true">
+        <div class="footer-wordmark">HYPER SOURCE</div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright" data-i18n="footer_copy">© 2026 سورس هايبر · HYPER SOURCE. جميع الحقوق محفوظة.</p>
+        <div class="footer-bottom-actions">
+          <div class="footer-legal-links" aria-label="Legal links" data-i18n-aria-label="footer_legal_label">
+            <a href="privacy-policy.html" data-i18n="footer_privacy"
+              data-i18n-aria-label="footer_privacy_link_label">الخصوصية</a>
+            <button type="button" disabled data-i18n="footer_terms"
+              data-i18n-aria-label="footer_terms_unavailable">الشروط</button>
+          </div>
+          <nav class="footer-social-links" aria-label="روابط التواصل" data-i18n-aria-label="footer_social_label">
+            <button type="button" class="footer-social-button" disabled
+              data-i18n-aria-label="footer_github_unavailable">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.12.08 1.72 1.15 1.72 1.15 1 .1.77 2.45 3.58 1.75.1-.73.39-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.51 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.28-2.62 5.22-5.11 5.5.4.35.75 1.02.75 2.06v3.31c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+              </svg>
+            </button>
+            <button type="button" class="footer-social-button" disabled
+              data-i18n-aria-label="footer_telegram_unavailable">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M21.7 4.3 18.5 20c-.24 1.1-.88 1.36-1.78.85l-4.92-3.63-2.38 2.29c-.26.26-.48.48-.98.48l.35-5.01 9.12-8.24c.4-.35-.09-.55-.62-.2L6.02 13.65l-4.85-1.51c-1.05-.33-1.07-1.05.22-1.56L20.35 3.2c.86-.31 1.61.21 1.35 1.1Z" />
+              </svg>
+            </button>
+          </nav>
+          <a href="#top" class="footer-back-to-top">
+            <span data-i18n="footer_back_to_top">العودة للأعلى</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 15V5m0 0L6 9m4-4 4 4" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: SYSTEM INSPECTOR MODAL ==================== -->
+  <div id="system-modal"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+    role="dialog" aria-modal="true" aria-labelledby="modal-sys-title">
+    <div
+      class="modal-panel bg-[#0B0C10] text-white border border-white/20 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div
+        class="sticky top-0 bg-[#0B0C10]/95 backdrop-blur-md border-b border-white/[0.10] px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-sys-index"
+            class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-[#14161D] border border-white/25 text-white">01</span>
+          <span id="modal-sys-category" class="text-xs font-medium text-[#A8ACB8]">الفئة</span>
+        </div>
+        <button type="button" onclick="closeSystemModal()" aria-label="Close"
+          class="w-8 h-8 rounded-lg border border-white/[0.14] hover:border-white/40 flex items-center justify-center text-white cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div>
+          <h3 id="modal-sys-title" class="font-display font-black text-2xl text-white"></h3>
+          <p id="modal-sys-desc" class="mt-2 text-sm text-[#A8ACB8] leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="modal-sys-status"
+            class="text-xs font-semibold px-3 py-1 rounded-full bg-white text-[#050507]"></span>
+          <div id="modal-sys-tags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span id="modal-snippet-label" class="font-mono text-xs font-semibold text-[#E4E6EB]">نموذج التهيئة
+              والتشغيل</span>
+            <button type="button" onclick="copyModalSnippet()" id="copy-snippet-btn"
+              class="text-xs font-mono px-2.5 py-1 rounded bg-[#14161D] border border-white/[0.14] hover:border-white/45 text-white cursor-pointer">
+              نسخ المقتطف
+            </button>
+          </div>
+          <pre id="modal-sys-code" dir="ltr"
+            class="p-4 rounded-2xl bg-[#050507] border border-white/[0.12] text-xs font-mono text-white overflow-x-auto text-left leading-relaxed"></pre>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.10]">
+          <button type="button" id="modal-test-cli-btn" onclick="closeSystemModal(); openLauncherModal('cli')"
+            class="btn-motion btn-luxury-primary px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer">
+            اختبار عبر hyper-cli
+          </button>
+          <button type="button" id="modal-close-btn" onclick="closeSystemModal()"
+            class="btn-motion px-4 py-2.5 rounded-xl bg-[#14161D] border border-white/[0.14] hover:border-white/40 text-white text-xs font-semibold cursor-pointer">
+            إغلاق
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: LAUNCHER / CLI / RELEASES MODAL ==================== -->
+  <div id="launcher-modal"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+    role="dialog" aria-modal="true" aria-labelledby="launcher-modal-title">
+    <div
+      class="modal-panel bg-[#0B0C10] text-white border border-white/20 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div
+        class="sticky top-0 bg-[#0B0C10]/95 backdrop-blur-md border-b border-white/[0.10] px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <button type="button" data-ltab="launcher" id="ltab-launcher" onclick="switchLauncherTab('launcher')"
+            class="ltab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-[#050507] cursor-pointer">المشغّل</button>
+          <button type="button" data-ltab="cli" id="ltab-cli" onclick="switchLauncherTab('cli')"
+            class="ltab px-3 py-1.5 rounded-lg text-xs font-medium text-[#A8ACB8] border border-white/[0.14] hover:border-white/40 cursor-pointer">واجهة
+            CLI</button>
+          <button type="button" data-ltab="releases" id="ltab-releases" onclick="switchLauncherTab('releases')"
+            class="ltab px-3 py-1.5 rounded-lg text-xs font-medium text-[#A8ACB8] border border-white/[0.14] hover:border-white/40 cursor-pointer">الإصدارات</button>
+        </div>
+        <button type="button" onclick="closeLauncherModal()" aria-label="Close"
+          class="w-8 h-8 rounded-lg border border-white/[0.14] hover:border-white/40 flex items-center justify-center text-white cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div id="launcher-modal-body" class="p-6 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC (FULL AR / EN I18N + SPOTLIGHT) ==================== -->
+  <script src="script.js"></script>
+</body>
+
+</html>

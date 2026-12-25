@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050507" />
+  <meta name="description"
+    content="سياسة خصوصية سورس هايبر: ما الذي يخزنه الموقع، وما الذي لا يجمعه، وكيفية إدارة تفضيلاتك." />
+  <title>سياسة الخصوصية | سورس هايبر</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind.config.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="page-transition.css" />
+  <link rel="stylesheet" href="privacy-policy.css" />
+  <script src="page-transition.js"></script>
+  <script src="cursor.js"></script>
+  <script src="privacy-policy.js" defer></script>
+</head>
+
+<body class="editorial-theme bg-[#050507] text-white antialiased">
+  <div id="page-transition-overlay" aria-hidden="true">
+    <svg class="page-loader-mark" viewBox="0 0 120 120" fill="currentColor">
+      <path d="M26 26 L38 17 L38 56 L26 65 Z" />
+      <path d="M26 71 L38 62 L38 97 L26 106 Z" />
+      <path d="M63 26 L75 17 L75 51 L38 80 L38 66 L63 46 Z" />
+      <path d="M77 47 L106 47 L95 58 L69 58 L60 65 L99 65 L89 75 L51 75 L42 66 L64 47 Z" />
+      <path d="M99 65 L108 74 L90 96 L45 96 L57 85 L85 85 L92 75 Z" />
+    </svg>
+  </div>
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+  <div class="privacy-ambient" aria-hidden="true">
+    <div class="privacy-ambient-grid"></div>
+    <div class="privacy-ambient-glow"></div>
+  </div>
+
+  <header id="top" class="sticky top-4 z-50 px-3 sm:px-6 text-white">
+    <div class="privacy-nav-shell floating-dock-shell flex items-center justify-between gap-4">
+      <a href="index.html#top" class="privacy-brand" data-i18n-aria-label="nav_home_label">
+        <span class="privacy-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="currentColor">
+            <path d="M26 26 L38 17 L38 56 L26 65 Z" />
+            <path d="M26 71 L38 62 L38 97 L26 106 Z" />
+            <path d="M63 26 L75 17 L75 51 L38 80 L38 66 L63 46 Z" />
+            <path d="M77 47 L106 47 L95 58 L69 58 L60 65 L99 65 L89 75 L51 75 L42 66 L64 47 Z" />
+            <path d="M99 65 L108 74 L90 96 L45 96 L57 85 L85 85 L92 75 Z" />
+          </svg>
+        </span>
+        <span class="privacy-brand-name" dir="ltr">HYPER SOURCE</span>
+      </a>
+
+      <div class="privacy-nav-actions">
+        <div class="lang-pill-shell font-mono" id="privacy-lang-shell" dir="ltr" data-active-lang="ar"
+          role="group" data-i18n-aria-label="language_switcher_label">
+          <span class="lang-pill-thumb" aria-hidden="true"></span>
+          <button type="button" class="lang-pill-btn" data-lang-option="ar" aria-pressed="true"
+            onclick="setPrivacyLanguage('ar')">AR</button>
+          <button type="button" class="lang-pill-btn" data-lang-option="en" aria-pressed="false"
+            onclick="setPrivacyLanguage('en')">EN</button>
+        </div>
+        <a href="index.html#top" class="privacy-home-link">
+          <span data-i18n="home_link">العودة للموقع</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="privacy-main">
+    <section class="privacy-hero" aria-labelledby="privacy-title">
+      <div class="privacy-hero-inner">
+        <div class="privacy-eyebrow">
+          <span class="privacy-eyebrow-mark" aria-hidden="true"></span>
+          <span data-i18n="eyebrow">مركز الخصوصية</span>
+          <span class="privacy-eyebrow-code" dir="ltr">HS / 01</span>
+        </div>
+        <h1 id="privacy-title" data-i18n="heading">سياسة الخصوصية</h1>
+        <p class="privacy-hero-copy" data-i18n="intro">
+          نوضح هنا ببساطة ما يحدث لبياناتك عند زيارة موقع سورس هايبر، وما لا يحدث. الموقع التعريفي لا يرسل نموذج البريد ولا يشغّل أدوات تتبع إعلانية في نسخته الحالية.
+        </p>
+        <div class="privacy-meta-row">
+          <span class="privacy-meta-label" data-i18n="updated_label">آخر مراجعة</span>
+          <span class="privacy-meta-value" data-i18n="updated_date">25 ديسمبر 2026</span>
+          <span class="privacy-meta-separator" aria-hidden="true"></span>
+          <span class="privacy-meta-label" data-i18n="scope_label">النطاق</span>
+          <span class="privacy-meta-value" data-i18n="scope_value">الموقع التعريفي فقط</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="privacy-layout">
+      <aside class="privacy-toc" aria-labelledby="toc-heading">
+        <div class="privacy-toc-label" dir="ltr">ON THIS PAGE</div>
+        <h2 id="toc-heading" data-i18n="toc_heading">محتويات السياسة</h2>
+        <nav aria-label="محتويات سياسة الخصوصية" data-i18n-aria-label="toc_label">
+          <a href="#policy-scope"><span>00</span><span data-i18n="toc_scope">النطاق</span></a>
+          <a href="#information"><span>01</span><span data-i18n="toc_information">المعلومات</span></a>
+          <a href="#storage"><span>02</span><span data-i18n="toc_storage">التخزين المحلي</span></a>
+          <a href="#use"><span>03</span><span data-i18n="toc_use">الاستخدام</span></a>
+          <a href="#sharing"><span>04</span><span data-i18n="toc_sharing">الخدمات الخارجية</span></a>
+          <a href="#retention"><span>05</span><span data-i18n="toc_retention">الاحتفاظ والتحكم</span></a>
+          <a href="#rights"><span>06</span><span data-i18n="toc_rights">اختياراتك</span></a>
+          <a href="#changes"><span>07</span><span data-i18n="toc_changes">التحديثات</span></a>
+        </nav>
+        <div class="privacy-toc-foot">
+          <span class="privacy-live-dot" aria-hidden="true"></span>
+          <span data-i18n="toc_current">إشعار الموقع التعريفي</span>
+        </div>
+      </aside>
+
+      <article class="privacy-article" data-i18n-aria-label="article_label" aria-label="سياسة الخصوصية">
+        <section id="policy-scope" class="privacy-card privacy-summary-card" aria-labelledby="scope-heading">
+          <div class="privacy-card-index" dir="ltr">00 — SCOPE</div>
+          <h2 id="scope-heading" data-i18n="scope_heading">ما الذي تغطيه هذه السياسة؟</h2>
+          <p data-i18n="scope_text">
+            تنطبق هذه السياسة على صفحات موقع سورس هايبر التعريفي الحالية فقط. لا تشمل المنتجات أو التطبيقات أو الخدمات التي قد تنشرها أو تشغّلها بشكل مستقل؛ وقد يكون لكل منها إعدادات وسياسة خاصة بها.
+          </p>
+          <div class="privacy-notice">
+            <span class="privacy-notice-icon" aria-hidden="true">i</span>
+            <p data-i18n="scope_notice">
+              هذه السياسة تصف سلوك ملفات الموقع الحالية كما هي منشورة، وليست وعدًا بشأن إعدادات الاستضافة أو خدمات خارجية لا يديرها الموقع.
+            </p>
+          </div>
+        </section>
+
+        <section id="information" class="privacy-card" aria-labelledby="information-heading">
+          <div class="privacy-card-index" dir="ltr">01 — INFORMATION</div>
+          <h2 id="information-heading" data-i18n="information_heading">المعلومات التي قد تُعالج</h2>
+          <p data-i18n="information_intro">
+            لا يتطلب تصفح الصفحات إنشاء حساب، ولا يحتوي الموقع حاليًا على نموذج تواصل متصل بخادم. عند طلب صفحة ويب، قد يتعامل مزود الاستضافة أو الشبكة مع بيانات الاتصال التقنية المعتادة مثل عنوان IP ونوع المتصفح والصفحة المطلوبة لتقديم المحتوى وتشخيص الأعطال.
+          </p>
+          <ul class="privacy-bullet-list">
+            <li data-i18n="information_newsletter">
+              حقل البريد في الفوتر غير موصول بخدمة اشتراك. التحقق يتم داخل المتصفح فقط، ولا يُرسل البريد أو يُحفظ بواسطة الموقع.
+            </li>
+            <li data-i18n="information_external">
+              يتم تحميل الخطوط من Google Fonts وملفات Tailwind من cdn.tailwindcss.com؛ لذلك يتصل متصفحك بهذه النطاقات لجلب الموارد وقد يرسل لها بيانات الاتصال التقنية اللازمة للطلب.
+            </li>
+          </ul>
+        </section>
+
+        <section id="storage" class="privacy-card" aria-labelledby="storage-heading">
+          <div class="privacy-card-index" dir="ltr">02 — STORAGE</div>
+          <h2 id="storage-heading" data-i18n="storage_heading">التخزين في المتصفح</h2>
+          <p data-i18n="storage_intro">
+            تستخدم الشفرة الحالية مساحة تخزين المتصفح لحفظ تفضيلات بسيطة وتشغيل انتقالات الواجهة. لا تُستخدم هذه القيم لبناء ملف إعلاني عنك.
+          </p>
+          <div class="privacy-storage-grid">
+            <div class="privacy-storage-item">
+              <span class="privacy-storage-type" data-i18n="storage_local_type">تخزين محلي</span>
+              <code dir="ltr">hs_lang</code>
+              <p data-i18n="storage_local_desc">يحفظ اختيار اللغة العربية أو الإنجليزية حتى لا تضطر إلى تغييره عند كل زيارة.</p>
+            </div>
+            <div class="privacy-storage-item">
+              <span class="privacy-storage-type" data-i18n="storage_session_type">تخزين الجلسة</span>
+              <code dir="ltr">hs_page_transition · hs_site_intro_seen</code>
+              <p data-i18n="storage_session_desc">يمنع تكرار مقدمة الموقع وانتقال الصفحة في الجلسة نفسها، ثم تنتهي قيمه بانتهاء جلسة التصفح.</p>
+            </div>
+          </div>
+          <p class="privacy-card-footnote" data-i18n="storage_cookie_note">
+            لا تضبط الشفرة الحالية للموقع ملفات تعريف ارتباط خاصة بالتحليلات أو الإعلانات. قد تختلف آليات التخزين لدى الموارد الخارجية عن ذلك.
+          </p>
+        </section>
+
+        <section id="use" class="privacy-card" aria-labelledby="use-heading">
+          <div class="privacy-card-index" dir="ltr">03 — PURPOSE</div>
+          <h2 id="use-heading" data-i18n="use_heading">كيف نستخدم هذه المعلومات؟</h2>
+          <ul class="privacy-bullet-list">
+            <li data-i18n="use_language">تذكر تفضيل اللغة وعرض الموقع بالاتجاه المناسب.</li>
+            <li data-i18n="use_experience">تشغيل انتقالات الواجهة ومقدمة الموقع بصورة غير متكررة داخل الجلسة.</li>
+            <li data-i18n="use_delivery">تقديم صفحات الموقع وموارده، ومساعدة مزود الاستضافة على تشخيص مشكلات التوصيل عند الحاجة.</li>
+          </ul>
+          <p data-i18n="use_no_tracking">
+            لا تتضمن الشفرة الحالية أدوات تحليلات أو إعلانات أو تتبع سلوكي مدمجة.
+          </p>
+        </section>
+
+        <section id="sharing" class="privacy-card" aria-labelledby="sharing-heading">
+          <div class="privacy-card-index" dir="ltr">04 — THIRD PARTIES</div>
+          <h2 id="sharing-heading" data-i18n="sharing_heading">المشاركة والخدمات الخارجية</h2>
+          <p data-i18n="sharing_text">
+            لا يبيع الموقع بياناتك الشخصية ولا يرسل مدخلات نموذج البريد إلى جهة أخرى. يعتمد عرض بعض الخطوط والتنسيقات على موارد خارجية مثل Google Fonts وTailwind CDN؛ وتخضع الطلبات التي تصل إلى تلك الخدمات لسياسات مزوديها.
+          </p>
+          <a class="privacy-external-link" href="https://policies.google.com/privacy" target="_blank"
+            rel="noopener noreferrer">
+            <span data-i18n="google_policy_link">سياسة خصوصية Google</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+
+        <section id="retention" class="privacy-card" aria-labelledby="retention-heading">
+          <div class="privacy-card-index" dir="ltr">05 — RETENTION</div>
+          <h2 id="retention-heading" data-i18n="retention_heading">مدة الاحتفاظ والتحكم</h2>
+          <p data-i18n="retention_text">
+            يبقى تفضيل اللغة في التخزين المحلي إلى أن تمسحه من إعدادات المتصفح أو تغيّر بيانات الموقع. تنتهي قيم sessionStorage مع جلسة التصفح. لا يحتفظ الموقع ببريد من نموذج الفوتر لأنه غير متصل. أما سجلات الشبكة التي قد تنشأ لدى مزود الاستضافة أو الموارد الخارجية فتخضع لإعداداتهم وسياساتهم، ولا يحددها كود هذه الصفحة.
+          </p>
+          <ul class="privacy-bullet-list">
+            <li data-i18n="retention_clear">يمكنك حذف بيانات الموقع من إعدادات الخصوصية والتخزين في متصفحك.</li>
+            <li data-i18n="retention_external">يمكنك استخدام إعدادات المتصفح أو أدوات حجب الموارد الخارجية؛ وقد يؤثر ذلك في ظهور الخطوط أو التنسيق.</li>
+          </ul>
+        </section>
+
+        <section id="rights" class="privacy-card" aria-labelledby="rights-heading">
+          <div class="privacy-card-index" dir="ltr">06 — YOUR CHOICES</div>
+          <h2 id="rights-heading" data-i18n="rights_heading">اختياراتك وطلبات الخصوصية</h2>
+          <p data-i18n="rights_text">
+            يمكنك اختيار اللغة أو مسح قيم التخزين الموضحة أعلاه في أي وقت. لا يوجد حاليًا نموذج تواصل أو عنوان مخصص لطلبات الخصوصية منشور على هذا الموقع؛ لذلك لا ترسل معلومات حساسة عبر حقل البريد الموجود في الفوتر.
+          </p>
+        </section>
+
+        <section id="changes" class="privacy-card" aria-labelledby="changes-heading">
+          <div class="privacy-card-index" dir="ltr">07 — UPDATES</div>
+          <h2 id="changes-heading" data-i18n="changes_heading">تحديثات السياسة</h2>
+          <p data-i18n="changes_text">
+            قد نحدّث هذه الصفحة إذا تغيّرت طريقة عمل الموقع أو موارده. سنعدّل تاريخ المراجعة أعلى الصفحة عند إجراء تغيير جوهري، وتُطبق النسخة المنشورة هنا على الموقع التعريفي.
+          </p>
+          <p class="privacy-card-footnote" data-i18n="legal_note">
+            أُعد هذا الإشعار لشرح سلوك الموقع الحالي بوضوح، ولا يُعد استشارة قانونية أو بديلًا عن مراجعة المتطلبات النظامية المنطبقة.
+          </p>
+        </section>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="privacy-footer">
+    <a href="index.html#top" class="privacy-footer-brand" dir="ltr">HYPER SOURCE</a>
+    <span data-i18n="footer_copy">© 2026 سورس هايبر · HYPER SOURCE. جميع الحقوق محفوظة.</span>
+    <a href="#top" class="privacy-back-top" data-i18n="back_to_top">العودة إلى الأعلى ↑</a>
+  </footer>
+</body>
+
+</html>

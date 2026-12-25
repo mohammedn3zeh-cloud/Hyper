@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050507" />
+  <meta name="description"
+    content="Hyper System & Protection — منظومة متقدمة لحماية المجموعات والقنوات وإدارة الصلاحيات والقواعد التلقائية." />
+  <title>Hyper System &amp; Protection | حماية وإدارة المجموعات</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind.config.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="protection.css" />
+  <link rel="stylesheet" href="page-transition.css" />
+  <link rel="stylesheet" href="site-intro.css" />
+  <script src="page-transition.js"></script>
+  <script src="site-intro.js"></script>
+  <script src="cursor.js"></script>
+</head>
+
+<body class="editorial-theme bg-[#050507] text-white antialiased">
+  <div id="page-transition-overlay" aria-hidden="true">
+    <svg class="page-loader-mark" viewBox="0 0 120 120" fill="currentColor">
+      <path d="M26 26 L38 17 L38 56 L26 65 Z" />
+      <path d="M26 71 L38 62 L38 97 L26 106 Z" />
+      <path d="M63 26 L75 17 L75 51 L38 80 L38 66 L63 46 Z" />
+      <path d="M77 47 L106 47 L95 58 L69 58 L60 65 L99 65 L89 75 L51 75 L42 66 L64 47 Z" />
+      <path d="M99 65 L108 74 L90 96 L45 96 L57 85 L85 85 L92 75 Z" />
+    </svg>
+  </div>
+  <div id="site-intro" aria-hidden="true">
+    <div class="site-intro-lockup">
+      <svg class="site-intro-logo" viewBox="0 0 120 120" fill="currentColor">
+        <path d="M26 26 L38 17 L38 56 L26 65 Z" />
+        <path d="M26 71 L38 62 L38 97 L26 106 Z" />
+        <path d="M63 26 L75 17 L75 51 L38 80 L38 66 L63 46 Z" />
+        <path d="M77 47 L106 47 L95 58 L69 58 L60 65 L99 65 L89 75 L51 75 L42 66 L64 47 Z" />
+        <path d="M99 65 L108 74 L90 96 L45 96 L57 85 L85 85 L92 75 Z" />
+      </svg>
+      <span class="site-intro-wordmark">
+        <span class="site-intro-name"></span>
+        <span class="site-intro-rule" aria-hidden="true"></span>
+      </span>
+    </div>
+  </div>
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+  <aside id="dev-scroll-banner" aria-live="polite"
+    class="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-40 rounded-2xl hover:border-white/40 px-4 py-3">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start gap-2.5 min-w-0">
+        <span class="live-dot-platinum mt-1.5" aria-hidden="true"></span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 text-[11px] font-mono text-[#E4E6EB]">
+            <span id="dev-banner-stage" class="font-bold text-white" data-ar="01 / منظومة الحماية"
+              data-en="01 / PROTECTION SYSTEM">01 / منظومة الحماية</span>
+            <span class="opacity-40">·</span>
+            <span id="dev-banner-pct" class="text-[#A8ACB8]">0%</span>
+          </div>
+          <p id="dev-banner-note" class="text-xs sm:text-[13px] text-[#E4E6EB] font-medium leading-snug mt-0.5"
+            data-ar="حماية المجموعات والقنوات مع تنظيم واضح للصلاحيات وقواعد الإشراف."
+            data-en="Group and channel protection with clear roles and moderation policies.">
+            حماية المجموعات والقنوات مع تنظيم واضح للصلاحيات وقواعد الإشراف.
+          </p>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <header id="top" onmouseleave="scheduleProtectionNavClose()" class="sticky top-3 z-50 px-3 sm:px-6 text-white">
+    <div
+      class="max-w-[1280px] mx-auto floating-dock-shell rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 group shrink-0 rounded-lg" aria-label="Hyper Source home">
+        <span class="inline-flex" aria-hidden="true">
+          <svg class="w-8 h-8 text-white transition-transform duration-200 group-hover:scale-105" viewBox="0 0 120 120"
+            fill="currentColor">
+            <path d="M26 26 L38 17 L38 56 L26 65 Z" />
+            <path d="M26 71 L38 62 L38 97 L26 106 Z" />
+            <path d="M63 26 L75 17 L75 51 L38 80 L38 66 L63 46 Z" />
+            <path d="M77 47 L106 47 L95 58 L69 58 L60 65 L99 65 L89 75 L51 75 L42 66 L64 47 Z" />
+            <path d="M99 65 L108 74 L90 96 L45 96 L57 85 L85 85 L92 75 Z" />
+          </svg>
+        </span>
+        <span id="brand-name-text" class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white"
+          data-ar="سورس هايبر" data-en="HYPER SOURCE">سورس هايبر</span>
+      </a>
+
+      <nav id="desktop-nav" aria-label="التنقل الرئيسي"
+        class="hidden xl:flex items-center text-[13px] font-medium text-[#A8ACB8]">
+        <button type="button" data-drawer-key="systems" aria-expanded="false" aria-controls="nav-hover-drawer"
+          onmouseenter="openProtectionNavDrawer('systems')" onclick="toggleProtectionNavDrawer('systems')"
+          class="nav-trigger nav-item-link inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer rounded-md px-1">
+          <span data-ar="الأنظمة" data-en="Systems">الأنظمة</span>
+          <span class="text-[10px] text-[#E4E6EB]" aria-hidden="true">▾</span>
+        </button>
+        <button type="button" data-drawer-key="libraries" aria-expanded="false" aria-controls="nav-hover-drawer"
+          onmouseenter="openProtectionNavDrawer('libraries')" onclick="toggleProtectionNavDrawer('libraries')"
+          class="nav-trigger nav-item-link inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer rounded-md px-1">
+          <span data-ar="مكتبات السورس" data-en="Hyper Libraries">مكتبات السورس</span>
+          <span class="text-[10px] text-[#E4E6EB]" aria-hidden="true">▾</span>
+        </button>
+        <button type="button" data-drawer-key="studio" aria-expanded="false" aria-controls="nav-hover-drawer"
+          onmouseenter="openProtectionNavDrawer('studio')" onclick="toggleProtectionNavDrawer('studio')"
+          class="nav-trigger nav-item-link inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer rounded-md px-1">
+          <span data-ar="البنية التحتية للسورس" data-en="Hyper Infrastructure">البنية التحتية للسورس</span>
+          <span class="text-[10px] text-[#E4E6EB]" aria-hidden="true">▾</span>
+        </button>
+        <span class="h-3.5 w-px bg-white/15" aria-hidden="true"></span>
+        <a href="#top" onmouseenter="closeProtectionNavDrawer()" class="nav-item-link hover:text-white rounded-md px-1"
+          data-ar="الفهرس" data-en="Overview">الفهرس</a>
+        <a href="#features" onmouseenter="closeProtectionNavDrawer()"
+          class="nav-item-link hover:text-white rounded-md px-1" data-ar="التشكيلة" data-en="Features">التشكيلة</a>
+        <a href="#architecture" onmouseenter="closeProtectionNavDrawer()"
+          class="nav-item-link hover:text-white rounded-md px-1" data-ar="المبادئ" data-en="Architecture">المبادئ</a>
+        <a href="#deploy" onmouseenter="closeProtectionNavDrawer()"
+          class="nav-item-link hover:text-white rounded-md px-1" data-ar="المختبر" data-en="CLI lab">المختبر</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0 py-1.5">
+        <div id="lang-pill-shell" data-active-lang="ar" dir="ltr" role="group" aria-label="Language Switcher"
+          class="lang-pill-shell font-mono">
+          <span class="lang-pill-thumb" aria-hidden="true"></span>
+          <button type="button" id="lang-btn-ar" data-page-lang="ar" aria-pressed="true"
+            class="lang-pill-btn font-bold text-[#050507]">ar</button>
+          <button type="button" id="lang-btn-en" data-page-lang="en" aria-pressed="false"
+            class="lang-pill-btn font-medium text-[#A8ACB8] hover:text-white">EN</button>
+        </div>
+        <a href="#deploy"
+          class="btn-motion hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#12141A] border border-white/[0.14] hover:border-white/45 text-xs font-mono font-medium text-[#E4E6EB]">
+          <span dir="ltr">$ hyper-cli</span>
+        </a>
+        <a href="index.html#item-01"
+          class="btn-motion btn-luxury-primary hidden md:inline-flex items-center justify-center px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold"
+          data-ar="تصفح الأنظمة" data-en="Browse systems">تصفح الأنظمة</a>
+        <button id="mobile-menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false"
+          aria-controls="mobile-drawer"
+          onclick="toggleProtectionMobileDrawer()"
+          class="btn-motion xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/[0.14] text-white hover:bg-[#15171D] cursor-pointer">
+          <svg id="menu-icon-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="nav-hover-drawer" onmouseenter="cancelProtectionNavClose()" onmouseleave="scheduleProtectionNavClose()"
+      class="nav-hover-panel hidden xl:block">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-6">
+        <div id="nav-drawer-body" class="grid grid-cols-12 gap-6 items-start"></div>
+      </div>
+    </div>
+
+    <div id="mobile-drawer"
+      class="hidden xl:hidden mt-2 max-w-[1280px] mx-auto rounded-2xl border border-white/[0.15] bg-[#090A0E]/95 backdrop-blur-2xl text-white"
+      aria-hidden="true" inert>
+      <nav class="px-5 py-4 flex flex-col gap-3 text-sm font-medium text-[#A8ACB8]" aria-label="التنقل">
+        <a href="#top" onclick="closeProtectionMobileDrawer()" class="py-1.5 hover:text-white rounded-md"
+          data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="#features" onclick="closeProtectionMobileDrawer()" class="py-1.5 hover:text-white rounded-md"
+          data-ar="المميزات" data-en="Features">المميزات</a>
+        <a href="#architecture" onclick="closeProtectionMobileDrawer()" class="py-1.5 hover:text-white rounded-md"
+          data-ar="البنية التقنية" data-en="Architecture">البنية التقنية</a>
+        <a href="#deploy" onclick="closeProtectionMobileDrawer()" class="py-1.5 hover:text-white rounded-md"
+          data-ar="البدء" data-en="Get started">البدء</a>
+        <a href="index.html#section-lineup" onclick="closeProtectionMobileDrawer()"
+          class="py-1.5 hover:text-white rounded-md" data-ar="كل الأنظمة" data-en="All systems">كل الأنظمة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section
+      class="site-section-blur relative overflow-hidden bg-gradient-to-b from-[#050507] via-[#090A0E] to-[#050507] text-white">
+      <div class="hero-architectural-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="hero-aura-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="relative max-w-[1280px] mx-auto px-5 sm:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-7">
+            <div
+              class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs text-[#E4E6EB]">
+              <span class="live-dot-platinum" aria-hidden="true"></span>
+              <span data-ar="منظومة الحماية وإدارة المجموعات" data-en="GROUP PROTECTION &amp; GOVERNANCE">منظومة الحماية
+                وإدارة المجموعات</span>
+            </div>
+            <p class="mt-7 font-mono text-xs tracking-[0.18em] text-[#A8ACB8]" dir="ltr">HYPER SYSTEM / 01</p>
+            <h1 class="mt-3 max-w-3xl font-display font-black text-4xl sm:text-6xl leading-[1.12]">
+              <span dir="ltr" class="block platinum-text-gradient">Hyper System</span>
+              <span class="block mt-1" data-ar="حماية واضحة. إدارة أدق." data-en="Protection, governed.">حماية واضحة.
+                إدارة أدق.</span>
+            </h1>
+            <p class="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[#A8ACB8]"
+              data-ar="منظومة متقدمة لحماية المجموعات والقنوات، وتنظيم الصلاحيات والرتب، وتطبيق قواعد الإشراف التلقائي من نقطة تحكم واحدة."
+              data-en="An advanced system for protecting groups and channels, governing roles and permissions, and applying automated moderation rules from one control layer.">
+              منظومة متقدمة لحماية المجموعات والقنوات، وتنظيم الصلاحيات والرتب، وتطبيق قواعد الإشراف التلقائي من نقطة
+              تحكم واحدة.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#features"
+                class="btn-motion btn-luxury-primary inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold">
+                <span data-ar="استكشف المميزات" data-en="Explore features">استكشف المميزات</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#deploy"
+                class="btn-motion inline-flex items-center px-5 py-3 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-sm font-semibold text-[#E4E6EB]">
+                <span data-ar="طريقة البدء" data-en="Get started">طريقة البدء</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="hero-spec-panel rounded-3xl p-6 sm:p-8">
+              <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+                <div>
+                  <p class="font-mono text-[11px] text-[#A8ACB8]" dir="ltr">SYSTEM OVERVIEW</p>
+                  <h2 class="mt-1 font-display text-xl font-bold" data-ar="طبقات الحماية" data-en="Protection layers">
+                    طبقات الحماية</h2>
+                </div>
+                <span
+                  class="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-semibold text-[#E4E6EB]"
+                  data-ar="جاهز للنشر" data-en="Production ready">جاهز للنشر</span>
+              </div>
+              <div class="mt-5 grid grid-cols-2 gap-3">
+                <div class="protection-stat-card">
+                  <span class="font-mono text-xs text-[#6E7280]">01</span>
+                  <p class="mt-2 text-sm font-semibold" data-ar="فلترة الأحداث" data-en="Event filtering">فلترة الأحداث
+                  </p>
+                </div>
+                <div class="protection-stat-card">
+                  <span class="font-mono text-xs text-[#6E7280]">02</span>
+                  <p class="mt-2 text-sm font-semibold" data-ar="إدارة الصلاحيات" data-en="Role governance">إدارة
+                    الصلاحيات</p>
+                </div>
+                <div class="protection-stat-card">
+                  <span class="font-mono text-xs text-[#6E7280]">03</span>
+                  <p class="mt-2 text-sm font-semibold" data-ar="قواعد تلقائية" data-en="Automated rules">قواعد تلقائية
+                  </p>
+                </div>
+                <div class="protection-stat-card">
+                  <span class="font-mono text-xs text-[#6E7280]">04</span>
+                  <p class="mt-2 text-sm font-semibold" data-ar="حالة مستمرة" data-en="Persistent state">حالة مستمرة</p>
+                </div>
+              </div>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="protection-tech-chip">Python Async</span>
+                <span class="protection-tech-chip">PostgreSQL</span>
+                <span class="protection-tech-chip">Redis</span>
+                <span class="protection-tech-chip">Linux VPS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features"
+      class="site-section-blur site-section-blur-light alabaster-architectural-grid text-[#050507] scroll-mt-24">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="max-w-2xl mb-10 sm:mb-14">
+          <p class="font-mono text-xs font-bold tracking-wider text-[#4B4E58]">01 / CAPABILITIES</p>
+          <h2 class="mt-3 font-display font-black text-3xl sm:text-4xl" data-ar="حماية منظمة، بدون تعقيد"
+            data-en="Strong controls. Clear operations.">حماية منظمة، بدون تعقيد</h2>
+          <p class="mt-4 text-sm sm:text-base leading-relaxed text-[#4B4E58]"
+            data-ar="كل أداة لها دور واضح ضمن منظومة واحدة، لتسهيل إدارة المجتمع ومتابعة القواعد."
+            data-en="Each control has a clear role in one system, making community management and policy oversight easier.">
+            كل أداة لها دور واضح ضمن منظومة واحدة، لتسهيل إدارة المجتمع ومتابعة القواعد.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="principle-card-light rounded-2xl p-6">
+            <span class="font-mono text-xs text-[#4B4E58]">01</span>
+            <h3 class="mt-6 text-lg font-bold text-[#050507]" data-ar="فلترة الرسائل المزعجة"
+              data-en="Anti-spam filtering">فلترة الرسائل المزعجة</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#4B4E58]"
+              data-ar="التقاط أنماط الإزعاج والأحداث غير المرغوبة ضمن قواعد قابلة للإدارة."
+              data-en="Identify spam patterns and unwanted activity through manageable rules.">
+              التقاط أنماط الإزعاج والأحداث غير المرغوبة ضمن قواعد قابلة للإدارة.
+            </p>
+          </article>
+          <article class="principle-card-light rounded-2xl p-6">
+            <span class="font-mono text-xs text-[#4B4E58]">02</span>
+            <h3 class="mt-6 text-lg font-bold text-[#050507]" data-ar="صلاحيات ورتب دقيقة" data-en="Granular roles">
+              صلاحيات ورتب دقيقة</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#4B4E58]"
+              data-ar="تنظيم صلاحيات المشرفين والأدوار بما يناسب سياسات المجموعة."
+              data-en="Organize moderator permissions and roles around your group policies.">
+              تنظيم صلاحيات المشرفين والأدوار بما يناسب سياسات المجموعة.
+            </p>
+          </article>
+          <article class="principle-card-light rounded-2xl p-6">
+            <span class="font-mono text-xs text-[#4B4E58]">03</span>
+            <h3 class="mt-6 text-lg font-bold text-[#050507]" data-ar="إشراف تلقائي" data-en="Automated moderation">
+              إشراف تلقائي</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#4B4E58]"
+              data-ar="تطبيق قواعد الإشراف على الأحداث بصورة متسقة، مع تقليل التدخل اليدوي."
+              data-en="Apply moderation policies consistently while reducing repetitive manual work.">
+              تطبيق قواعد الإشراف على الأحداث بصورة متسقة، مع تقليل التدخل اليدوي.
+            </p>
+          </article>
+          <article class="principle-card-light rounded-2xl p-6">
+            <span class="font-mono text-xs text-[#4B4E58]">04</span>
+            <h3 class="mt-6 text-lg font-bold text-[#050507]" data-ar="حالة وبيانات مستمرة" data-en="Reliable state">
+              حالة وبيانات مستمرة</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#4B4E58]"
+              data-ar="الاستفادة من PostgreSQL وRedis لدعم البيانات الدائمة والحالة السريعة."
+              data-en="Use PostgreSQL and Redis for durable records and fast operational state.">
+              الاستفادة من PostgreSQL وRedis لدعم البيانات الدائمة والحالة السريعة.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture"
+      class="site-section-blur site-section-blur-light bg-[#F6F7F9] text-[#050507] scroll-mt-24">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs font-bold tracking-wider text-[#4B4E58]">02 / ARCHITECTURE</p>
+            <h2 class="mt-3 font-display font-black text-3xl sm:text-4xl" data-ar="بنية عملية قابلة للتوسع"
+              data-en="A practical, scalable foundation">بنية عملية قابلة للتوسع</h2>
+            <p class="mt-5 text-sm sm:text-base leading-relaxed text-[#4B4E58]"
+              data-ar="تعتمد المنظومة على تشغيل غير متزامن، مع فصل الحالة السريعة عن التخزين الدائم لتسهيل الاستجابة واستمرارية البيانات."
+              data-en="The system combines asynchronous execution with a separation between fast operational state and durable storage.">
+              تعتمد المنظومة على تشغيل غير متزامن، مع فصل الحالة السريعة عن التخزين الدائم لتسهيل الاستجابة واستمرارية
+              البيانات.
+            </p>
+          </div>
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            <article class="principle-card-light rounded-2xl p-6">
+              <span class="font-mono text-xs text-[#767A87]">RUNTIME</span>
+              <h3 class="mt-3 font-mono text-lg font-bold text-[#050507]">Python Async</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#4B4E58]"
+                data-ar="تشغيل غير متزامن لمعالجة الأحداث ومهام النظام."
+                data-en="Asynchronous runtime for event handling and system tasks.">
+                تشغيل غير متزامن لمعالجة الأحداث ومهام النظام.
+              </p>
+            </article>
+            <article class="principle-card-light rounded-2xl p-6">
+              <span class="font-mono text-xs text-[#767A87]">PERSISTENCE</span>
+              <h3 class="mt-3 font-mono text-lg font-bold text-[#050507]">PostgreSQL</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#4B4E58]"
+                data-ar="للسجلات والبيانات التي تحتاج إلى تخزين دائم."
+                data-en="For records and data that require durable storage.">
+                للسجلات والبيانات التي تحتاج إلى تخزين دائم.
+              </p>
+            </article>
+            <article class="principle-card-light rounded-2xl p-6">
+              <span class="font-mono text-xs text-[#767A87]">FAST STATE</span>
+              <h3 class="mt-3 font-mono text-lg font-bold text-[#050507]">Redis</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#4B4E58]"
+                data-ar="حالة سريعة وبيانات مؤقتة لدعم مسارات التشغيل."
+                data-en="Fast state and ephemeral data for operational flows.">
+                حالة سريعة وبيانات مؤقتة لدعم مسارات التشغيل.
+              </p>
+            </article>
+            <article class="principle-card-light rounded-2xl p-6">
+              <span class="font-mono text-xs text-[#767A87]">DEPLOYMENT</span>
+              <h3 class="mt-3 font-mono text-lg font-bold text-[#050507]">Linux VPS</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#4B4E58]"
+                data-ar="بيئة تشغيل مناسبة لنشر خدمات النظام وإدارتها."
+                data-en="A suitable runtime environment for deploying and managing services.">
+                بيئة تشغيل مناسبة لنشر خدمات النظام وإدارتها.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="deploy" class="site-section-blur bg-[#050507] text-white scroll-mt-24">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="hero-spec-panel grid lg:grid-cols-12 gap-8 lg:gap-12 items-center rounded-3xl p-6 sm:p-10">
+          <div class="lg:col-span-6">
+            <p class="font-mono text-xs font-bold tracking-wider text-[#A8ACB8]">03 / GET STARTED</p>
+            <h2 class="mt-3 font-display font-black text-3xl sm:text-4xl" data-ar="ابدأ من سطر الأوامر"
+              data-en="Start from the CLI">ابدأ من سطر الأوامر</h2>
+            <p class="mt-4 text-sm sm:text-base leading-relaxed text-[#A8ACB8]"
+              data-ar="أوامر التهيئة والتشغيل المعروضة كنقطة بداية لإعداد منظومة الحماية."
+              data-en="Use these setup and run commands as a starting point for the protection system.">
+              أوامر التهيئة والتشغيل المعروضة كنقطة بداية لإعداد منظومة الحماية.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="protection-tech-chip">Python Async</span>
+              <span class="protection-tech-chip">PostgreSQL</span>
+              <span class="protection-tech-chip">Redis</span>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <div class="protection-code-frame rounded-2xl overflow-hidden">
+              <div class="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
+                <span class="font-mono text-xs text-[#A8ACB8]">HYPER CLI</span>
+                <button type="button" id="copy-command" class="protection-copy-btn" data-ar="نسخ الأوامر"
+                  data-en="Copy commands">نسخ الأوامر</button>
+              </div>
+              <pre class="overflow-x-auto p-5 text-xs sm:text-sm leading-7 text-[#E4E6EB]" dir="ltr"><code id="install-command">hyper-cli init protection --db postgres --cache redis
+hyper-cli start protection --workers 4</code></pre>
+              <p id="copy-status" class="min-h-6 px-5 pb-3 text-xs text-[#A8ACB8]" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10 pt-6">
+          <p class="text-sm text-[#A8ACB8]" data-ar="جزء من منظومة Hyper Source."
+            data-en="Part of the Hyper Source ecosystem.">
+            جزء من منظومة Hyper Source.
+          </p>
+          <a href="index.html#item-01" class="text-sm font-bold text-white hover:text-[#A8ACB8] transition-colors"
+            data-ar="العودة إلى صفحة الأنظمة ←" data-en="Back to all systems →">
+            العودة إلى صفحة الأنظمة ←
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="bg-[#050507] text-[#A8ACB8]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-14 sm:py-16 pb-24 sm:pb-20">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/[0.10]">
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <a href="index.html#top" class="flex items-center gap-3 group shrink-0 rounded-lg"
+              aria-label="Hyper Source home">
+              <svg class="w-8 h-8 text-white transition-transform duration-200 group-hover:scale-105"
+                viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+                <path d="M26 26 L38 17 L38 56 L26 65 Z" />
+                <path d="M26 71 L38 62 L38 97 L26 106 Z" />
+                <path d="M63 26 L75 17 L75 51 L38 80 L38 66 L63 46 Z" />
+                <path d="M77 47 L106 47 L95 58 L69 58 L60 65 L99 65 L89 75 L51 75 L42 66 L64 47 Z" />
+                <path d="M99 65 L108 74 L90 96 L45 96 L57 85 L85 85 L92 75 Z" />
+              </svg>
+            </a>
+            <div>
+              <div class="font-display font-extrabold text-base text-white" data-ar="سورس هايبر" data-en="HYPER SOURCE">
+                سورس هايبر</div>
+              <div dir="ltr" class="font-luxury text-[10px] tracking-[0.22em] text-[#A8ACB8]">HYPER SOURCE</div>
+            </div>
+          </div>
+          <p class="text-sm leading-relaxed text-[#A8ACB8] max-w-xs"
+            data-ar="منظومة متخصصة لحماية المجموعات والقنوات وإدارة الصلاحيات والقواعد التلقائية."
+            data-en="A focused system for group and channel protection, permissions, and automated rules.">
+            منظومة متخصصة لحماية المجموعات والقنوات وإدارة الصلاحيات والقواعد التلقائية.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="font-display font-bold text-sm text-white" data-ar="المنظومة" data-en="The system">المنظومة</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li><a href="#features" class="hover:text-white transition-colors rounded" data-ar="المميزات"
+                data-en="Features">المميزات</a></li>
+            <li><a href="#architecture" class="hover:text-white transition-colors rounded" data-ar="البنية التقنية"
+                data-en="Architecture">البنية التقنية</a></li>
+            <li><a href="#deploy" class="hover:text-white transition-colors rounded" data-ar="البدء"
+                data-en="Get started">البدء</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="font-display font-bold text-sm text-white" data-ar="التقنيات" data-en="Technology">التقنيات</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li><span dir="ltr" class="font-mono text-xs">Python Async</span></li>
+            <li><span dir="ltr" class="font-mono text-xs">PostgreSQL</span></li>
+            <li><span dir="ltr" class="font-mono text-xs">Redis</span></li>
+            <li><span dir="ltr" class="font-mono text-xs">Linux VPS</span></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="font-display font-bold text-sm text-white" data-ar="الموارد" data-en="Resources">الموارد</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li><a href="index.html#section-principles" class="hover:text-white transition-colors rounded"
+                data-ar="المبادئ الهندسية" data-en="Engineering principles">المبادئ الهندسية</a></li>
+            <li><a href="index.html#section-retention-lab" class="hover:text-white transition-colors rounded"
+                data-ar="مختبر الأنظمة" data-en="Systems lab">مختبر الأنظمة</a></li>
+            <li><a href="index.html#section-lineup" class="hover:text-white transition-colors rounded"
+                data-ar="كل الأنظمة" data-en="All systems">كل الأنظمة</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="font-display font-bold text-sm text-white" data-ar="Hyper Source" data-en="Hyper Source">Hyper
+            Source</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li><a href="index.html#top" class="hover:text-white transition-colors rounded" data-ar="الصفحة الرئيسية"
+                data-en="Home">الصفحة الرئيسية</a></li>
+            <li><a href="index.html#item-01" class="hover:text-white transition-colors rounded"
+                data-ar="Hyper System &amp; Protection" data-en="Hyper System &amp; Protection">Hyper System &amp;
+                Protection</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6E7280]">
+        <div data-ar="© 2026 سورس هايبر · HYPER SOURCE. جميع الحقوق محفوظة."
+          data-en="© 2026 HYPER SOURCE. All rights reserved.">© 2026 سورس هايبر · HYPER SOURCE. جميع الحقوق محفوظة.
+        </div>
+        <div dir="ltr" class="font-mono text-[#A8ACB8] tracking-wider">CRAFTED BY HYPERION TEAM · BUILT FOR PRECISION
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="protection.js"></script>
+</body>
+
+</html>
