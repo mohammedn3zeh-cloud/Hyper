@@ -57,6 +57,7 @@ const PRIVACY_STRINGS = {
     toc_changes: 'التحديثات',
     toc_current: 'إشعار الموقع التعريفي',
     footer_copy: '© 2026 سورس هايبر · HYPER SOURCE. جميع الحقوق محفوظة.',
+    terms_link: 'شروط الاستخدام',
     back_to_top: 'العودة إلى الأعلى ↑'
   },
   en: {
@@ -117,6 +118,7 @@ const PRIVACY_STRINGS = {
     toc_changes: 'Updates',
     toc_current: 'Marketing-site notice',
     footer_copy: '© 2026 HYPER SOURCE. All rights reserved.',
+    terms_link: 'Terms of use',
     back_to_top: 'Back to top ↑'
   }
 };

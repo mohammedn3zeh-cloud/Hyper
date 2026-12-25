@@ -67,6 +67,53 @@ html {
   background: rgba(255, 255, 255, 0.06);
 }
 
+@media (max-width: 639px) {
+  .editorial-theme main > section > div[class*="max-w-[1280px]"] {
+    padding: 48px 18px !important;
+  }
+
+  .editorial-theme main > section:first-child > div[class*="max-w-[1280px]"] {
+    padding-top: 52px !important;
+    padding-bottom: 42px !important;
+  }
+
+  .editorial-theme main > section:first-child h1 {
+    font-size: clamp(2.3rem, 9.5vw, 3.1rem);
+    line-height: 1.14;
+    text-wrap: balance;
+  }
+
+  .editorial-theme main > section:first-child .mt-8.flex.flex-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .editorial-theme main > section:first-child .mt-8.flex.flex-wrap > a {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+  }
+
+  .editorial-theme .hero-spec-panel {
+    padding: 18px !important;
+    border-radius: 16px !important;
+  }
+
+  .protection-stat-card {
+    min-height: 82px;
+    padding: 12px;
+  }
+
+  .protection-code-frame pre {
+    overflow-wrap: anywhere;
+    padding: 16px !important;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
